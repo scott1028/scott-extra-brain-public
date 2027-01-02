@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Scott Extra Brain</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/styles/github.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.9.0/github-markdown-light.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.1.1/lib/marked.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.17/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-button" type="button" aria-label="切換目錄" aria-controls="sidebar" aria-expanded="false" aria-keyshortcuts="Alt+S">
+      ☰ <kbd aria-hidden="true">Alt+S</kbd>
+    </button>
+    <span class="topbar-divider" aria-hidden="true"></span>
+    <a class="brand" href="#/">Scott Extra Brain</a>
+    <button id="open-search" class="search-button" type="button" aria-haspopup="dialog">
+      搜尋筆記 <kbd aria-hidden="true">Ctrl+P</kbd>
+    </button>
+    <button id="copy-current" class="search-button" type="button" aria-keyshortcuts="Control+C Meta+C" disabled>
+      複製本篇 <kbd aria-hidden="true">Ctrl+C</kbd>
+    </button>
+  </header>
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="筆記目錄"></nav>
+    <div class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="調整目錄寬度"></div>
+    <main id="content" class="content"><p class="status">載入中…</p></main>
+    <aside id="toc" class="toc" aria-label="本頁目錄"></aside>
+  </div>
+  <p id="current-copy-status" class="copy-notice" role="status"></p>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <header class="search-header">
+      <h2 id="search-title">搜尋筆記</h2>
+      <form method="dialog">
+        <button id="open-first-result" class="search-button" type="button" aria-keyshortcuts="Enter" hidden>開啟 (Enter)</button>
+        <button class="search-button" type="submit" aria-keyshortcuts="Escape">關閉 (Esc)</button>
+      </form>
+    </header>
+    <input id="search-input" type="search" aria-label="搜尋筆記" placeholder="輸入標題、摘要、關鍵字或檔名" autocomplete="off" autofocus disabled>
+    <p id="search-status" class="status" role="status">載入筆記索引…</p>
+    <ul id="search-results" class="search-results" aria-label="搜尋結果"></ul>
+  </dialog>
+</body>
+</html>
